@@ -79,7 +79,7 @@ type RequestOptions = {
 };
 
 const SUPPORTED_IMAGE_TYPES = new Set(["image/png", "image/jpeg", "image/webp"]);
-const DEFAULT_REMOTE_BACKEND_BASE_URL = "https://aritzia.girastyleai.com";
+const DEFAULT_REMOTE_BACKEND_BASE_URL = "https://api.girastyleai.com";
 const LOCAL_BACKEND_BASE_URL = "http://127.0.0.1:5001";
 
 function pad2(value: number) {
@@ -152,9 +152,17 @@ function stripTrailingSlash(value: string) {
   return value.replace(/\/+$/, "");
 }
 
+function normalizeBaseUrl(value: string) {
+  // Fix common typo like http:/host -> http://host
+  if (/^https?:\/[^/]/.test(value)) {
+    return value.replace(/^https?:\//, (m) => `${m}/`);
+  }
+  return value;
+}
+
 function getBackendBaseUrl() {
   const configured = process.env.NEXT_PUBLIC_API_BASE_URL;
-  if (configured) return stripTrailingSlash(configured);
+  if (configured) return stripTrailingSlash(normalizeBaseUrl(configured));
 
   if (typeof window === "undefined") return "";
 
