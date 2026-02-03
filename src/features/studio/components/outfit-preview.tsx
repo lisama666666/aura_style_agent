@@ -16,6 +16,7 @@ type OutfitPreviewProps = {
   upCount?: number;
   downCount?: number;
   onFeedback: (value: "up" | "down") => void;
+  onPreviewClick?: () => void;
 };
 
 export function OutfitPreview({
@@ -25,6 +26,7 @@ export function OutfitPreview({
   upCount,
   downCount,
   onFeedback,
+  onPreviewClick,
 }: OutfitPreviewProps) {
   const shouldReduceMotion = useReducedMotion();
   const [imageReady, setImageReady] = React.useState(false);
@@ -83,14 +85,21 @@ export function OutfitPreview({
         />
       ) : null}
 
-      <div className="absolute left-4 top-4 flex items-center gap-3">
-        <div className="rounded-full bg-glass-highlight/20 px-3 py-2 text-[11px] font-semibold uppercase tracking-[0.22em] text-text">
-          Outfit preview
-        </div>
-      </div>
+      {onPreviewClick ? (
+        <button
+          type="button"
+          aria-label="View SKUs"
+          onClick={onPreviewClick}
+          className={cn(
+            "absolute inset-0 z-10",
+            "cursor-pointer bg-transparent",
+            "focus:outline-none focus-visible:ring-2 focus-visible:ring-gold/50 focus-visible:ring-offset-2 focus-visible:ring-offset-transparent",
+          )}
+        />
+      ) : null}
 
       {hasImage ? (
-        <div className="absolute bottom-4 right-4 flex items-center gap-2">
+        <div className="absolute bottom-4 right-4 z-20 flex items-center gap-2">
           <motion.button
             type="button"
             aria-label="Keep this look"
